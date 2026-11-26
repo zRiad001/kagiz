@@ -1,5 +1,5 @@
 import { Button, Checkbox, Dialog, Field, Segmented, Select, confirmDialog, notify, useStore } from '../app';
-import { canSetAppearance, type Appearance } from '../../platform';
+import { canSetAppearance, canSetGraphics, type Appearance, type Graphics } from '../../platform';
 import { LAYOUTS } from '../view-modes/store';
 import { usePrefs, type LayoutStart, type PanelStart, type ZoomStart } from './store';
 import './preferences.css';
@@ -8,6 +8,11 @@ const APPEARANCES: { value: Appearance; label: string }[] = [
   { value: 'system', label: 'System' },
   { value: 'light', label: 'Light' },
   { value: 'dark', label: 'Dark' },
+];
+
+const GRAPHICS: { value: Graphics; label: string }[] = [
+  { value: 'saver', label: 'Memory saver' },
+  { value: 'smooth', label: 'Smooth scrolling' },
 ];
 
 const ZOOMS: { value: ZoomStart; label: string }[] = [
@@ -35,7 +40,7 @@ export function PreferencesDialog({ close }: { close: () => void }) {
   const restore = async () => {
     const ok = await confirmDialog({
       title: 'Restore default preferences?',
-      body: 'Appearance, the open-document settings, rulers and saving all go back to how Kagiz first came. Your documents are not touched.',
+      body: 'Appearance, graphics, the open-document settings, rulers and saving all go back to how Kagiz first came. Your documents are not touched.',
       action: 'Restore defaults',
     });
     if (!ok) return;
@@ -101,6 +106,25 @@ export function PreferencesDialog({ close }: { close: () => void }) {
             }}
           />
         </section>
+
+        {canSetGraphics && (
+          <section className="group" aria-labelledby="pref-performance">
+            <h3 className="group-title" id="pref-performance">
+              Performance
+            </h3>
+            <div className="field">
+              <span className="field-label">Graphics</span>
+              <span className="field-control">
+                <Segmented label="Graphics" value={p.graphics} onChange={(v) => void p.setGraphics(v)} options={GRAPHICS} />
+              </span>
+              <span className="field-hint">
+                Memory saver uses about a third less memory. Smooth scrolling draws with the graphics card: use it if long, picture-heavy
+                documents scroll slowly.
+                {p.graphics !== p.graphicsRunning && <b className="pref-restart"> Close and reopen Kagiz to apply this.</b>}
+              </span>
+            </div>
+          </section>
+        )}
 
         <section className="group" aria-labelledby="pref-saving">
           <h3 className="group-title" id="pref-saving">

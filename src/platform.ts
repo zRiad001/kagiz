@@ -221,6 +221,22 @@ export const recovery = {
   clear: (owner: string) => desktop?.recovery.clear(owner),
 };
 
+/* ---------- graphics mode (desktop only) ---------- */
+
+export type { Graphics } from './desktop';
+
+/** True when the shell lets the user choose between memory saver and smooth scrolling. */
+export const canSetGraphics = !!desktop?.graphics;
+
+/** `saved` is the choice, `running` what this run uses (a change applies at the next start). */
+export async function getGraphics(): Promise<{ saved: import('./desktop').Graphics; running: import('./desktop').Graphics }> {
+  return desktop?.graphics ? desktop.graphics.get() : { saved: 'smooth', running: 'smooth' };
+}
+
+export async function setGraphics(value: import('./desktop').Graphics): Promise<void> {
+  await desktop?.graphics?.set(value);
+}
+
 /* ---------- appearance (desktop only) ---------- */
 
 export type { Appearance } from './desktop';

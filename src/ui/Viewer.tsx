@@ -14,7 +14,8 @@ const GAP = 24;
 const GAP_X = 12;
 const PAD_Y = 28;
 const PAD_X = 40;
-const OVERSCAN = 700;
+// how far beyond the visible area pages are kept drawn; each extra page is a bitmap of ten megabytes or more
+const OVERSCAN = 400;
 
 interface Item {
   top: number;

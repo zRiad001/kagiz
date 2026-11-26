@@ -82,6 +82,19 @@ export function dropSourcesExcept(keep: Set<string>) {
   }
 }
 
+let tidyTimer: ReturnType<typeof setTimeout> | undefined;
+/**
+ * Asks pdf.js, a few seconds after the last page left the screen, to drop what it cached
+ * while drawing (decoded images, parsed pages). Called whenever a page is unmounted; a
+ * burst of calls while scrolling collapses into one clean-up once things are quiet.
+ */
+export function tidySoon() {
+  clearTimeout(tidyTimer);
+  tidyTimer = setTimeout(() => {
+    for (const s of sources.values()) void s.pdf.cleanup(true).catch(() => {});
+  }, 6000);
+}
+
 /** Bytes held by one loaded source (0 when it is gone). */
 export const sourceSize = (id: string): number => sources.get(id)?.bytes.length ?? 0;
 

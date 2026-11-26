@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { PDFPageProxy } from 'pdfjs-dist';
-import { getSource, type PageRef } from '../doc';
+import { getSource, tidySoon, type PageRef } from '../doc';
 import { TextLayer } from '../engine/pdfjs';
 import { useFeatures } from '../features/api';
 import { AnnotLayer } from './AnnotLayer';
@@ -118,6 +118,7 @@ export const PageView = memo(function PageView({ page, index, scale, style, quad
       freeCanvases(el);
       try {
         loaded.current?.cleanup();
+        tidySoon();
       } catch {
         // the document itself may already be gone
       }

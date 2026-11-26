@@ -45,6 +45,12 @@ contextBridge.exposeInMainWorld('desktop', {
     /** 'system' | 'light' | 'dark' -> the same shape; saved and applied to every window */
     set: (value) => ipcRenderer.invoke('kagiz:appearance-set', value),
   },
+  graphics: {
+    /** -> { saved: 'saver' | 'smooth', running: 'saver' | 'smooth' } */
+    get: () => ipcRenderer.invoke('kagiz:graphics-get'),
+    /** saved now, used from the next start */
+    set: (value) => ipcRenderer.invoke('kagiz:graphics-set', value),
+  },
   onOpen: (cb) => ipcRenderer.on('kagiz:open-doc', (_e, doc) => cb(doc)),
   /** true when this page is one tab of a tabbed window (false in the classic test window) */
   tabbed: process.argv.includes('--kagiz-tabbed'),

@@ -14,6 +14,25 @@ export class PasswordCancelled extends Error {}
 // earlier version kept for undo, previews and exports. pdf.js would otherwise start
 // a worker (tens of megabytes) per opened file.
 let shared: InstanceType<typeof pdfjs.PDFWorker> | null = null;
+/**
+ * Lets pdf.js read the file piece by piece out of the bytes the app already holds.
+ * Handing it `data` instead gives its worker a second full copy of the file up front;
+ * this way the worker only ever holds the parts it has actually needed.
+ */
+class FromBytes extends pdfjs.PDFDataRangeTransport {
+  #bytes: Uint8Array;
+  constructor(bytes: Uint8Array) {
+    super(bytes.length, null);
+    this.#bytes = bytes;
+  }
+  requestDataRange(begin: number, end: number) {
+    // always a copy: pdf.js may hand the chunk's buffer over to its worker, and that must never be ours
+    const chunk = this.#bytes.slice(begin, end);
+    queueMicrotask(() => this.onDataRange(begin, chunk));
+  }
+  abort() {}
+}
+
 function worker() {
   if (!shared || shared.destroyed) shared = new pdfjs.PDFWorker();
   return shared;
@@ -24,9 +43,11 @@ function worker() {
  * (again after a wrong one); `password` is the one that worked, or null.
  */
 export async function openPdfAsking(bytes: Uint8Array, fileName = 'This document'): Promise<{ pdf: PDFDocumentProxy; password: string | null }> {
-  // pdf.js takes ownership of the buffer it is given, so hand it a copy: the original is needed for saving.
   const task = pdfjs.getDocument({
-    data: bytes.slice(),
+    range: new FromBytes(bytes),
+    disableAutoFetch: true,
+    disableStream: true,
+    rangeChunkSize: 262144,
     worker: worker(),
     cMapUrl: `${ASSETS}cmaps/`,
     cMapPacked: true,

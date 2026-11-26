@@ -5,7 +5,7 @@
 // owned by the desktop shell (see electron/main.cjs, preferences.json in the user-data
 // folder) so it is applied before the first window opens. The store only mirrors it.
 import { create } from 'zustand';
-import { canSetAppearance, getAppearance, setAppearance, type Appearance } from '../../platform';
+import { canSetAppearance, canSetGraphics, getAppearance, getGraphics, setAppearance, setGraphics, type Appearance, type Graphics } from '../../platform';
 import type { Layout } from '../view-modes/store';
 
 export const PREFS_KEY = 'kagiz.prefs';
@@ -84,6 +84,10 @@ function writeStored(p: Prefs) {
 interface PrefsState extends Prefs {
   /** mirror of the shell's choice; 'system' until the shell has answered (and always in a browser tab) */
   appearance: Appearance;
+  /** the saved graphics choice, and what the running app uses until it is restarted */
+  graphics: Graphics;
+  graphicsRunning: Graphics;
+  setGraphics: (g: Graphics) => Promise<void>;
   /** changes some settings; saved at once and visible to every other tab */
   set: (patch: Partial<Prefs>) => void;
   setAppearance: (a: Appearance) => Promise<void>;
@@ -94,6 +98,12 @@ interface PrefsState extends Prefs {
 export const usePrefs = create<PrefsState>((set) => ({
   ...readStored(),
   appearance: 'system',
+  graphics: 'saver',
+  graphicsRunning: 'saver',
+  setGraphics: async (graphics) => {
+    set({ graphics });
+    await setGraphics(graphics);
+  },
   set: (patch) => {
     // Merge into what is stored now, not into this tab's copy: another tab may have
     // changed a different setting in the meantime.
@@ -110,6 +120,8 @@ export const usePrefs = create<PrefsState>((set) => ({
     writeStored(next);
     set({ ...next, appearance: 'system' });
     await setAppearance('system');
+    set({ graphics: 'saver' });
+    await setGraphics('saver');
   },
 }));
 
@@ -120,6 +132,7 @@ window.addEventListener('storage', (e) => {
 
 // The shell owns the appearance; ask it once what it is.
 if (canSetAppearance) void getAppearance().then((appearance) => usePrefs.setState({ appearance }));
+if (canSetGraphics) void getGraphics().then((g) => usePrefs.setState({ graphics: g.saved, graphicsRunning: g.running }));
 
 // Make sure the autosave mirror key exists even before the first change.
 try {

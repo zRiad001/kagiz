@@ -3,6 +3,9 @@
 // also covers the browser.
 import type { FileKind, PickedFile } from './platform';
 
+/** 'saver' draws with the processor (least memory); 'smooth' uses the graphics card */
+export type Graphics = 'saver' | 'smooth';
+
 export interface DiskDoc {
   path?: string;
   name: string;
@@ -82,6 +85,10 @@ interface DesktopApi {
   appearance?: {
     get: () => Promise<{ source: Appearance; dark: boolean }>;
     set: (value: Appearance) => Promise<{ source: Appearance; dark: boolean }>;
+  };
+  graphics?: {
+    get: () => Promise<{ saved: Graphics; running: Graphics }>;
+    set: (value: Graphics) => Promise<{ saved: Graphics; running: Graphics }>;
   };
   /** true when this page is one tab of a tabbed window */
   tabbed?: boolean;

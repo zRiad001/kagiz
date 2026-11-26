@@ -89,18 +89,42 @@ function readAppearance() {
     return 'system';
   }
 }
-function writeAppearance(value) {
+function writePref(key, value) {
   let all = {};
   try {
     all = JSON.parse(fsSync.readFileSync(prefsFile(), 'utf8')) || {};
   } catch {}
-  all.appearance = value;
+  all[key] = value;
   try {
     fsSync.mkdirSync(path.dirname(prefsFile()), { recursive: true });
     fsSync.writeFileSync(prefsFile(), JSON.stringify(all));
   } catch {}
 }
+const writeAppearance = (value) => writePref('appearance', value);
 nativeTheme.themeSource = readAppearance();
+
+/* ---------- graphics: memory saver (default) or smooth scrolling ---------- */
+// Measured with one document open and idle: drawing through the graphics card costs about
+// 160 MB more (444 MB against 281 MB), and after scrolling a long picture-heavy document
+// about 700 MB more, most of it texture caches in the GPU process. "Memory saver" draws
+// with the processor instead and keeps that work inside the main process (one process
+// fewer). Its price: fast, continuous scrolling of heavy pages uses several times the
+// CPU. The choice is made in Preferences and can only be applied when the app starts.
+const GRAPHICS = ['saver', 'smooth'];
+function readGraphics() {
+  try {
+    const v = JSON.parse(fsSync.readFileSync(prefsFile(), 'utf8')).graphics;
+    return GRAPHICS.includes(v) ? v : 'saver';
+  } catch {
+    return 'saver';
+  }
+}
+// what this run uses (test runs may force one with KAGIZ_SHELL_OPTS {"graphics":"smooth"})
+const graphicsNow = GRAPHICS.includes(SHELL_OPTS.graphics) ? SHELL_OPTS.graphics : readGraphics();
+if (graphicsNow === 'saver') {
+  app.disableHardwareAcceleration();
+  app.commandLine.appendSwitch('in-process-gpu');
+}
 
 // The app is served from app://kagiz/ instead of file:// so that fetch(), module
 // workers and wasm (all used by pdf.js) behave exactly as they do on a web server.
@@ -701,7 +725,7 @@ function setPageFullscreen(tab, on) {
 // page, a mode, tool, search or dialog in use, no file on disk, printing, full screen.
 
 /** A background tab hidden this long goes to sleep. */
-const SLEEP_AFTER_MS = 10 * 60_000;
+const SLEEP_AFTER_MS = 3 * 60_000;
 /** ...and this soon while the computer is short of memory. */
 const SLEEP_AFTER_LOW_MEMORY_MS = 2 * 60_000;
 /** "Short of memory": less than this much free (MB), or less than this share of all memory. */
@@ -1499,6 +1523,13 @@ if (!app.requestSingleInstanceLock()) {
       nativeTheme.themeSource = value;
       writeAppearance(value);
       return { source: nativeTheme.themeSource, dark: nativeTheme.shouldUseDarkColors };
+    });
+
+    // ----- graphics: 'saver' | 'smooth'. `running` is what this run uses; a change applies at the next start. -----
+    ipcMain.handle('kagiz:graphics-get', () => ({ saved: readGraphics(), running: graphicsNow }));
+    ipcMain.handle('kagiz:graphics-set', (_event, value) => {
+      if (GRAPHICS.includes(value)) writePref('graphics', value);
+      return { saved: readGraphics(), running: graphicsNow };
     });
 
     ipcMain.handle('kagiz:app-info', () => ({
