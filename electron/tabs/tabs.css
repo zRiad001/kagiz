@@ -1,0 +1,344 @@
+/* Tab strip above the app's top bar. Token values are copied from src/styles.css
+   (this page has no build step and cannot import them); keep the two in step. */
+
+:root {
+  --panel: #f3f5f4;
+  --panel-2: #e6eae8;
+  --line: #cbd2cf;
+  --ink: #191d1c;
+  --ink-2: #48514e;
+  --ink-3: #74807c;
+  --mark: #ffd83d;
+  --mark-deep: #dba900;
+  --strip: var(--panel-2);
+  --mat: #d9dedc;
+  --tab-hover: rgb(255 255 255 / 0.5);
+  --btn-hover: rgb(25 29 28 / 0.08);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --panel: #161918;
+    --panel-2: #262b2a;
+    --line: #333a38;
+    --ink: #e8ecea;
+    --ink-2: #b4bdba;
+    --ink-3: #87918e;
+    --mark-deep: #ffd83d;
+    --mat: #202524;
+    --tab-hover: rgb(255 255 255 / 0.05);
+    --btn-hover: rgb(255 255 255 / 0.08);
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--strip);
+  color: var(--ink);
+  font: 400 13px/1.4 system-ui, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: default;
+}
+
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.strip {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 36px;
+  padding: 0 4px 0 6px;
+}
+
+/* the line the app's top bar continues; the active tab covers it */
+.strip::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
+  z-index: 0;
+}
+
+.tabs {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  flex: 0 1 auto;
+  min-width: 0;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  /* an explicit width (not flex-basis) so the scrolling row measures its tabs at full size */
+  flex: 0 1 auto;
+  width: 210px;
+  min-width: 104px;
+  height: 31px;
+  padding: 0 6px 0 11px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  color: var(--ink-2);
+  outline-offset: -3px;
+}
+
+/* thin separators between inactive tabs */
+.tab::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 9px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--line);
+}
+
+.tab:first-child::before,
+.tab.is-active::before,
+.tab.is-active + .tab::before,
+.tab:hover::before,
+.tab:hover + .tab::before,
+.tab.dragging::before,
+.tab.dragging + .tab::before {
+  display: none;
+}
+
+.tab:hover:not(.is-active) {
+  background: var(--tab-hover);
+  color: var(--ink);
+}
+
+.tab.is-active {
+  z-index: 2;
+  height: 32px;
+  margin-bottom: -1px;
+  padding-bottom: 1px;
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+/* marker stroke on the active tab: the one accent, meaning "this one" */
+.tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: -1px;
+  height: 3px;
+  background: var(--mark);
+  border-radius: 0 0 3px 4px;
+}
+
+.tab.dragging {
+  z-index: 3;
+  transition: none;
+  pointer-events: none;
+}
+
+.tab.settle {
+  transition: transform 120ms ease-out;
+}
+
+.ico {
+  color: var(--ink-3);
+}
+
+.tab.is-active .ico {
+  color: var(--ink-2);
+}
+
+.name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab.is-active .name {
+  font-weight: 600;
+}
+
+.tab.is-empty .name {
+  color: var(--ink-3);
+}
+
+.dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mark-deep);
+}
+
+.x {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink-2);
+  visibility: hidden;
+}
+
+.tab:hover .x,
+.tab.is-active .x,
+.tab:focus-within .x {
+  visibility: visible;
+}
+
+.tab.only-empty .x {
+  visibility: hidden;
+}
+
+.x:hover {
+  background: var(--btn-hover);
+  color: var(--ink);
+}
+
+.strip-btn {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: 0 0 2px 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink-2);
+}
+
+.strip-btn:hover {
+  background: var(--btn-hover);
+  color: var(--ink);
+}
+
+.strip-btn[hidden] {
+  display: none;
+}
+
+.fill {
+  flex: 1;
+  align-self: stretch;
+  min-width: 8px;
+}
+
+/* a tab whose page sleeps to save memory: the icon fades a little */
+.tab.is-asleep .ico {
+  opacity: 0.5;
+}
+
+/* document area while a sleeping tab reopens: same colour as the app's mat, no flash */
+.curtain {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  background: var(--mat);
+  user-select: text;
+}
+
+.curtain[hidden] {
+  display: none;
+}
+
+.curtain-box {
+  max-width: 460px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.curtain-name {
+  margin: 0 0 4px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.curtain-note {
+  margin: 0;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.curtain.is-error .curtain-note {
+  color: var(--ink-2);
+}
+
+.curtain-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.curtain-actions[hidden] {
+  display: none;
+}
+
+.curtain-btn {
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.curtain-btn:hover {
+  background: var(--panel-2);
+}

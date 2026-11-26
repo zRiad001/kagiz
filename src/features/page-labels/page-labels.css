@@ -1,0 +1,17 @@
+.pl-to {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.pl-preview {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.pl-preview strong {
+  color: var(--ink);
+  font-weight: 600;
+}

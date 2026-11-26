@@ -1,0 +1,133 @@
+.bm {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.bm-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px 6px 6px;
+}
+
+.bm-bar .btn {
+  height: 28px;
+  padding: 0 8px;
+}
+
+.bm-bar-gap {
+  flex: 1;
+}
+
+.bm-tree {
+  padding: 2px 6px 12px;
+}
+
+.bm-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 28px;
+  padding-right: 8px;
+  border-radius: 6px;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+}
+
+.bm-row:hover {
+  background: var(--panel-2);
+}
+
+.bm-row:focus-visible {
+  outline-offset: -2px;
+}
+
+.bm-row.is-selected {
+  background: var(--panel-2);
+}
+
+/* the bookmark of the page in view */
+.bm-row.is-current::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 5px;
+  bottom: 5px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--mark-deep);
+}
+
+.bm-row.is-current .bm-title {
+  font-weight: 600;
+}
+
+.bm-row.is-gone .bm-title {
+  color: var(--ink-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--line);
+}
+
+.bm-twisty {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 24px;
+  color: var(--ink-3);
+  border-radius: 4px;
+}
+
+.bm-twisty:hover {
+  color: var(--ink);
+}
+
+.bm-twisty svg {
+  transition: transform 120ms ease;
+}
+
+.bm-twisty svg.is-open {
+  transform: rotate(90deg);
+}
+
+.bm-title {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 0;
+  line-height: 1.3;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+
+.bm-input {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 6px;
+}
+
+/* drag and drop */
+.bm-row.drop-before {
+  box-shadow: inset 0 2px 0 var(--ink);
+}
+
+.bm-row.drop-after {
+  box-shadow: inset 0 -2px 0 var(--ink);
+}
+
+.bm-row.drop-inside {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bm-twisty svg {
+    transition: none;
+  }
+}

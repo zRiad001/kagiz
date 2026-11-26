@@ -1,0 +1,29 @@
+.cs-format {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.cs-hint {
+  grid-column: auto;
+}
+
+.cs-preview {
+  margin: 0;
+  max-height: 230px;
+  min-height: 120px;
+  overflow: auto;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--ink-2);
+  font: 12px/1.5 ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  white-space: pre;
+}
+
+@media (prefers-color-scheme: dark) {
+  .cs-preview {
+    background: var(--panel-2);
+  }
+}

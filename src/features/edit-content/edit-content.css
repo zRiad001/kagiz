@@ -1,0 +1,199 @@
+/* Edit mode: outlines of the text blocks and pictures of a page, the open text box. */
+
+.ec-layer {
+  z-index: 5;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+}
+
+.ec-layer.tool-text {
+  cursor: text;
+}
+
+.ec-layer.tool-image,
+.ec-layer.tool-link {
+  cursor: crosshair;
+}
+
+.ec-layer.is-busy {
+  pointer-events: none;
+}
+
+/* a text block: a faint frame, stronger under the pointer */
+.ec-block {
+  position: absolute;
+  transform-origin: 0 0;
+  box-sizing: border-box;
+  border: 1px solid rgb(116 128 124 / 0.38);
+  border-radius: 2px;
+  cursor: text;
+}
+
+.ec-block:hover {
+  border-color: var(--ink-2);
+  background: rgb(25 29 28 / 0.035);
+}
+
+/* cannot be taken out exactly: it would be covered */
+.ec-block.is-cover {
+  border-style: dashed;
+}
+
+.ec-block.is-sel {
+  border: 1.5px solid var(--mark-deep);
+  background: rgb(255 216 61 / 0.14);
+}
+
+.ec-block.is-hidden,
+.ec-image.is-hidden {
+  visibility: hidden;
+}
+
+.ec-image {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px dashed rgb(116 128 124 / 0.55);
+  cursor: move;
+}
+
+.ec-image:hover {
+  border-color: var(--ink-2);
+}
+
+.ec-image.is-locked {
+  cursor: not-allowed;
+}
+
+.ec-image.is-sel {
+  border: 1.5px solid var(--mark-deep);
+}
+
+.ec-handle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -5px 0 0 -5px;
+  border: 1.5px solid #191d1c;
+  border-radius: 2px;
+  background: var(--mark);
+}
+
+.ec-handle.h-nw { left: 0; top: 0; cursor: nwse-resize; }
+.ec-handle.h-n { left: 50%; top: 0; cursor: ns-resize; }
+.ec-handle.h-ne { left: 100%; top: 0; cursor: nesw-resize; }
+.ec-handle.h-e { left: 100%; top: 50%; cursor: ew-resize; }
+.ec-handle.h-se { left: 100%; top: 100%; cursor: nwse-resize; }
+.ec-handle.h-s { left: 50%; top: 100%; cursor: ns-resize; }
+.ec-handle.h-sw { left: 0; top: 100%; cursor: nesw-resize; }
+.ec-handle.h-w { left: 0; top: 50%; cursor: ew-resize; }
+
+/* while dragging: the old place painted over, a picture of the thing following the pointer */
+.ec-ghost-bg {
+  position: absolute;
+}
+
+.ec-ghost {
+  position: absolute;
+  outline: 1.5px solid var(--mark-deep);
+  pointer-events: none;
+}
+
+.ec-ghost img,
+.ec-place img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ec-place {
+  position: absolute;
+  outline: 1.5px dashed var(--ink-2);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.ec-rect {
+  position: absolute;
+  border: 1.5px dashed var(--ink-2);
+  background: rgb(255 216 61 / 0.18);
+  pointer-events: none;
+}
+
+/* the open text box: typed straight onto the page */
+.ec-cover {
+  position: absolute;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.ec-draft {
+  position: absolute;
+  transform-origin: 0 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 1px solid var(--mark-deep);
+  outline-offset: 2px;
+  border-radius: 0;
+  background: transparent;
+  resize: none;
+  overflow: hidden;
+  white-space: pre;
+  box-sizing: content-box;
+  caret-color: currentColor;
+  user-select: text;
+  cursor: text;
+}
+
+.ec-draft:focus-visible {
+  outline: 1.5px solid var(--mark-deep);
+}
+
+/* mode bar */
+.ec-format {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ec-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 4px;
+}
+
+.ec-bar .input.mode-num {
+  width: 58px;
+}
+
+.ec-color {
+  position: relative;
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin: 0 4px 0 2px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--swatch);
+  cursor: pointer;
+}
+
+.ec-color:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.ec-color input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ec-delete {
+  color: var(--danger);
+}

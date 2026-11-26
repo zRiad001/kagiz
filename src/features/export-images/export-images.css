@@ -1,0 +1,13 @@
+.ei-note {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.ei-value {
+  flex: none;
+  min-width: 40px;
+  color: var(--ink-2);
+  text-align: right;
+}

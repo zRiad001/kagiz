@@ -1,0 +1,21 @@
+/* the link on the empty start sheet: loaded at startup with the index, kept tiny */
+.cb-start {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  margin-top: 14px;
+}
+
+/* quiet links lined up with the buttons above: no box, no indent, no wrapping */
+.empty-sheet .cb-start .btn {
+  height: 28px;
+  padding-inline: 0 8px;
+  border-color: transparent;
+  background: none;
+  white-space: nowrap;
+}
+
+.empty-sheet .cb-start .btn:hover:not(:disabled) {
+  background: none;
+  text-decoration: underline;
+}

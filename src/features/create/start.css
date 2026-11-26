@@ -1,0 +1,18 @@
+/* the link on the empty start sheet: loaded at startup with the index, kept tiny */
+.cr-start {
+  display: grid;
+  justify-items: start;
+}
+
+.empty-sheet .cr-start .btn {
+  height: 28px;
+  padding-inline: 0 8px;
+  border-color: transparent;
+  background: none;
+  white-space: nowrap;
+}
+
+.empty-sheet .cr-start .btn:hover:not(:disabled) {
+  background: none;
+  text-decoration: underline;
+}

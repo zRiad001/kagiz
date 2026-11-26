@@ -1,0 +1,137 @@
+/* Recent files: on the start sheet (a light sheet whatever the theme) and in the Open recent dialog. */
+
+.recent-list {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+.recent-row:hover {
+  background: var(--panel-2);
+}
+
+.recent-icon {
+  color: var(--ink-3);
+}
+
+.recent-text {
+  display: grid;
+  min-width: 0;
+}
+
+.recent-name {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* long folder paths lose their beginning, not their end */
+.recent-path {
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  direction: rtl;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-when {
+  color: var(--ink-3);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+/* on the start sheet: fixed light colours, like the rest of the sheet */
+.recent-start {
+  margin-top: 26px;
+}
+
+.recent-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.recent-head h2 {
+  margin: 0;
+  color: #191d1c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.recent-head-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.recent-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #48514e;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.recent-link:hover {
+  color: #191d1c;
+}
+
+.recent-start .recent-row {
+  padding-inline: 6px;
+  margin-inline: -6px;
+  width: calc(100% + 12px);
+}
+
+.recent-start .recent-row:hover {
+  background: #f3f5f4;
+}
+
+.recent-start .recent-icon,
+.recent-start .recent-path,
+.recent-start .recent-when {
+  color: #74807c;
+}
+
+.recent-start .recent-name {
+  color: #191d1c;
+}
+
+@media (max-height: 800px) {
+  .recent-start .recent-list li:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+.recent-empty {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.recent-dialog-list {
+  margin: 0 -8px;
+  max-height: 420px;
+  overflow-y: auto;
+}

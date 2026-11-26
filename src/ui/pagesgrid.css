@@ -1,0 +1,251 @@
+/* The "Organise pages" screen. Builds on the tokens in styles.css; the legacy .org-* rules there are no longer used. */
+
+.organiser.og {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+/* ---------- toolbar ---------- */
+
+.og-bar {
+  container: ogbar / inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.og-sel {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.og-count {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.og-hint {
+  color: var(--ink-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.og-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.og-link:hover {
+  color: var(--ink);
+}
+
+.og-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.og-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.og-tools .sep {
+  margin: 0 3px;
+}
+
+/* the toolbar sits in a container: labels give way before anything can wrap */
+@container ogbar (max-width: 880px) {
+  .og-hint,
+  .og-bar .og-lbl {
+    display: none;
+  }
+  .og-bar .btn {
+    padding: 0 9px;
+  }
+}
+
+/* ---------- grid ---------- */
+
+.og-grid {
+  position: relative;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, calc(var(--sz) + 28px));
+  justify-content: center;
+  align-content: start;
+  align-items: end;
+  gap: 26px 0;
+  padding: 28px 24px 60px;
+  user-select: none;
+}
+
+.og-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: center;
+  gap: 7px;
+  width: var(--sz);
+  outline: 0;
+}
+
+.og-thumb {
+  display: block;
+  border-radius: 1px;
+}
+
+.og-item:hover .thumb-paper {
+  box-shadow: 0 0 0 1.5px var(--ink-3), 0 4px 12px -4px rgb(25 29 28 / 0.35);
+}
+
+.og-item.is-picked .thumb-paper {
+  box-shadow: 0 0 0 2px var(--ink), 0 0 0 6px var(--mark), 0 6px 14px -4px rgb(25 29 28 / 0.4);
+}
+
+.og-item:focus-visible .og-thumb {
+  outline: 2px solid var(--ink);
+  outline-offset: 5px;
+}
+
+.og-item.is-picked:focus-visible .og-thumb {
+  outline-offset: 8px;
+}
+
+.og-num {
+  min-width: 24px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.og-item.is-picked .og-num {
+  background: var(--mark);
+  color: #191d1c;
+}
+
+.og-dim {
+  margin-top: -4px;
+  color: var(--ink-3);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.og-item.drop-before::before,
+.og-item.drop-after::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 24px;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--mark-deep);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.og-item.drop-before::before {
+  left: -14px;
+}
+
+.og-item.drop-after::after {
+  right: -14px;
+}
+
+.og-band {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: rgb(255 216 61 / 0.22);
+}
+
+.og-ghost {
+  position: fixed;
+  top: -100px;
+  left: -100px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--panel);
+  font-weight: 600;
+}
+
+/* ---------- footer: hint and thumbnail size ---------- */
+
+.og-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 14px;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.og-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.og-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.og-size .slider {
+  flex: none;
+  width: 140px;
+}
+
+.og-size-small,
+.og-size-large {
+  display: inline-block;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 1px;
+}
+
+.og-size-small {
+  width: 7px;
+  height: 9px;
+}
+
+.og-size-large {
+  width: 12px;
+  height: 15px;
+}
+
+@media (max-width: 1100px) {
+  .og-tip {
+    display: none;
+  }
+  .og-foot {
+    justify-content: flex-end;
+  }
+}

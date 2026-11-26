@@ -1,0 +1,132 @@
+.fr-checks {
+  display: flex;
+  gap: 22px;
+  padding-left: 144px;
+  min-height: 30px;
+  align-items: center;
+}
+
+.fr-status {
+  margin: 4px 0 0;
+  padding: 10px 12px;
+  min-height: 40px;
+  border-radius: 6px;
+  background: var(--panel-2);
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.fr-status strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* matches on the page (one by one) */
+.fr-layer {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fr-layer .fr-cur {
+  fill: var(--mark);
+  fill-opacity: 0.45;
+  stroke: var(--mark-deep);
+  stroke-width: 1.5;
+  mix-blend-mode: multiply;
+}
+
+.fr-layer .fr-next {
+  fill: none;
+  stroke: var(--mark-deep);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+}
+
+/* the floating card */
+.fr-bar {
+  position: fixed;
+  top: 64px;
+  right: 22px;
+  z-index: 30;
+  width: 300px;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 14px 34px -10px rgb(0 0 0 / 0.38);
+  display: grid;
+  gap: 8px;
+}
+
+.fr-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fr-bar-title {
+  font-weight: 600;
+}
+
+.fr-bar-page {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.fr-bar-change {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .fr-bar-change {
+    background: var(--panel-2);
+  }
+}
+
+.fr-old {
+  text-decoration: line-through;
+  text-decoration-color: var(--ink-3);
+  color: var(--ink-2);
+}
+
+.fr-arrow {
+  color: var(--ink-3);
+}
+
+.fr-new {
+  font-weight: 600;
+}
+
+.fr-new.is-empty {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-3);
+}
+
+.fr-bar-why {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.fr-bar-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.fr-bar-actions .btn-quiet {
+  margin-left: auto;
+}

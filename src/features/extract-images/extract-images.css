@@ -1,0 +1,79 @@
+.xi-summary {
+  margin: 2px 0 0;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.xi-grid {
+  list-style: none;
+  margin: 0;
+  padding: 2px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 10px;
+  max-height: 340px;
+  overflow: auto;
+}
+
+.xi-grid li {
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.xi-grid li.is-off .xi-img {
+  opacity: 0.4;
+}
+
+.xi-card {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+}
+
+.xi-hit {
+  cursor: pointer;
+}
+
+.xi-img {
+  display: grid;
+  place-items: center;
+  height: 112px;
+  border-radius: 4px;
+  /* a light checkerboard shows transparency */
+  background-color: #f4f6f5;
+  background-image: linear-gradient(45deg, #e6eae8 25%, transparent 25%, transparent 75%, #e6eae8 75%),
+    linear-gradient(45deg, #e6eae8 25%, transparent 25%, transparent 75%, #e6eae8 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 6px 6px;
+  overflow: hidden;
+}
+
+.xi-img img {
+  width: 100%;
+  height: 112px;
+  object-fit: contain;
+  display: block;
+}
+
+.xi-none {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.xi-meta {
+  display: grid;
+  gap: 2px;
+}
+
+.xi-sub {
+  color: var(--ink-3);
+  font-size: 12px;
+  padding-left: 26px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .xi-grid li {
+    background: var(--panel-2);
+  }
+}

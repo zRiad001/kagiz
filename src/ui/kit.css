@@ -1,0 +1,374 @@
+/* Shared controls. Colours come from the tokens in styles.css; never hard-code new ones here. */
+
+.btn-quiet {
+  border-color: transparent;
+  background: none;
+}
+
+.btn-quiet:hover:not(:disabled) {
+  background: var(--panel-2);
+  border-color: transparent;
+}
+
+.btn-danger:not(:disabled).btn {
+  color: var(--danger);
+}
+
+.dialog .btn-danger[type='submit']:not(:disabled) {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+/* ---------- fields ---------- */
+
+.field {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 32px;
+}
+
+.field-label {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.field-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field-hint {
+  grid-column: 2;
+  display: block;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+textarea.input {
+  height: auto;
+  padding: 7px 9px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+@media (prefers-color-scheme: dark) {
+  .input {
+    background: var(--panel-2);
+  }
+}
+
+.input:hover {
+  border-color: var(--ink-3);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -1px;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.number {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.number .input {
+  width: 84px;
+}
+
+.number-unit {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-height: 28px;
+  padding-top: 5px;
+  cursor: pointer;
+}
+
+.check input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.check-box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 4px;
+  color: transparent;
+  background: var(--paper);
+}
+
+.check input:checked + .check-box {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--panel);
+}
+
+.check input:focus-visible + .check-box {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--panel-2);
+}
+
+.segmented button {
+  height: 26px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink-2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.segmented button[aria-checked='true'] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(25 29 28 / 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  .segmented button[aria-checked='true'] {
+    background: var(--line);
+  }
+}
+
+.slider {
+  flex: 1;
+  min-width: 80px;
+  accent-color: var(--ink);
+}
+
+.swatch-row {
+  display: inline-flex;
+  gap: 7px;
+}
+
+.swatch-row .swatch {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  /* a ring from the text palette, so black stays visible on the dark panel and white on the light one */
+  box-shadow: 0 0 0 1px var(--ink-3);
+}
+
+.swatch-row .swatch[aria-checked='true'] {
+  box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px var(--ink);
+}
+
+/* ---------- dialog ---------- */
+
+.dialog {
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 24px 60px -16px rgb(0 0 0 / 0.45);
+  overflow: hidden;
+}
+
+.dialog::backdrop {
+  background: rgb(25 29 28 / 0.32);
+}
+
+.dialog form {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: calc(100vh - 50px);
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 12px 6px 18px;
+}
+
+.dialog-head h2 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.dialog-body {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 8px 18px 18px;
+  overflow-y: auto;
+}
+
+.dialog-text {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.dialog-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+.dialog-foot-start {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+}
+
+.dialog-foot .btn {
+  min-width: 84px;
+  justify-content: center;
+}
+
+/* a block inside a dialog body that groups related fields under a small title */
+.group {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.group-title {
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+/* ---------- menu ---------- */
+
+.menu {
+  position: fixed;
+  z-index: 40;
+  min-width: 208px;
+  max-width: 340px;
+  max-height: calc(100vh - 12px);
+  overflow-y: auto;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 14px 34px -10px rgb(0 0 0 / 0.38);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 30px;
+  padding: 0 9px 0 6px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+}
+
+.menu-item:hover:not(:disabled),
+.menu-item:focus-visible {
+  background: var(--panel-2);
+  outline: 0;
+}
+
+.menu-item:disabled {
+  opacity: 0.4;
+}
+
+.menu-item.is-open {
+  background: var(--panel-2);
+}
+
+.menu-item.has-sub > svg:last-child {
+  flex: none;
+  color: var(--ink-3);
+  margin-right: -3px;
+}
+
+.menu-item.is-danger {
+  color: var(--danger);
+}
+
+.menu-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  color: var(--ink-2);
+}
+
+.menu-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu kbd,
+.cmd kbd {
+  font: inherit;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.menu-sep {
+  height: 1px;
+  margin: 5px 4px;
+  background: var(--line);
+}
+
+.menu-heading {
+  padding: 7px 9px 3px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 600;
+}

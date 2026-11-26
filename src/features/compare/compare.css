@@ -1,0 +1,155 @@
+.cmp {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.cmp-start {
+  padding: 0 14px 14px;
+}
+
+.cmp-head {
+  display: grid;
+  gap: 6px;
+  padding: 0 14px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cmp-head p {
+  margin: 0;
+}
+
+.cmp-dir {
+  color: var(--ink-2);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.cmp-dir b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cmp-sum {
+  font-weight: 500;
+}
+
+.cmp-legend {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.cmp-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.cmp-spacer {
+  flex: 1;
+}
+
+.cmp-stale {
+  font-size: 12px;
+  color: var(--danger);
+}
+
+/* Added and removed differ by sign, underline vs strike-through and weight, not by colour alone. */
+.cmp-add,
+.cmp-del {
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.cmp-add {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--panel-2);
+}
+
+.cmp-del {
+  text-decoration: line-through;
+  color: var(--danger);
+}
+
+.cmp-sign {
+  display: inline-block;
+  margin-right: 1px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cmp-count-add {
+  font-weight: 600;
+}
+
+.cmp-count-del {
+  color: var(--danger);
+}
+
+.cmp-list {
+  padding: 4px 0 8px;
+}
+
+.cmp-page {
+  padding: 4px 14px 8px 11px;
+  border-left: 3px solid transparent;
+}
+
+.cmp-page.is-current {
+  border-left-color: var(--mark);
+}
+
+.cmp-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 28px;
+  padding: 0 6px;
+  margin-left: -6px;
+  box-sizing: content-box;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.cmp-page-head:hover:not(:disabled) {
+  background: var(--panel-2);
+}
+
+.cmp-page-head:disabled {
+  cursor: default;
+  color: var(--ink-3);
+}
+
+.cmp-page-no {
+  font-weight: 600;
+}
+
+.cmp-page-counts {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.cmp-hunk,
+.cmp-note {
+  margin: 2px 0 6px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.cmp-same {
+  padding-top: 10px;
+}

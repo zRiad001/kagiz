@@ -1,0 +1,481 @@
+/* Annotation layer, dock flyouts and the properties bar. */
+
+/* ---------- on the page ---------- */
+
+.annots .ann-shape {
+  pointer-events: none;
+}
+
+/* the invisible, wider twin of a shape that takes clicks in select mode */
+.annots .ann-hit {
+  fill: none;
+  stroke: transparent;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.annots .ann-hit.solid {
+  fill: transparent;
+  pointer-events: all;
+}
+
+.annots .ann-hit.movable {
+  cursor: move;
+}
+
+.annots.tool-text,
+.annots.tool-callout {
+  cursor: text;
+}
+
+.annots.tool-note {
+  cursor: copy;
+}
+
+.annots.tool-eraser {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='7' fill='white' fill-opacity='.5' stroke='%23191d1c' stroke-width='1.5'/%3E%3C/svg%3E") 10 10, crosshair;
+}
+
+.annots .ann-vertex {
+  fill: #fff;
+  stroke: #191d1c;
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+
+.marks.ann-pick > i {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* text boxes, callouts, notes and handles; no z-index here, so a note's popup can rise above the next page */
+.ann-html {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ann-frame {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  color-scheme: only light;
+}
+
+.ann-frame.live {
+  pointer-events: auto;
+  cursor: move;
+}
+
+.annots.tool-text ~ .ann-html .ann-frame.live,
+.annots.tool-callout ~ .ann-html .ann-frame.live {
+  cursor: text;
+}
+
+.annots.tool-note ~ .ann-html .ann-note.live {
+  cursor: pointer;
+}
+
+.ann-text {
+  font-kerning: none;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+}
+
+.ann-line {
+  white-space: pre;
+  overflow: visible;
+}
+
+.ann-frame.is-sel {
+  outline: 1.5px dashed #191d1c;
+  outline-offset: 2px;
+}
+
+.ann-frame.is-editing {
+  outline: 1px dashed #74807c;
+  outline-offset: 1px;
+  z-index: 4;
+}
+
+.ann-editor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  font-kerning: none;
+  resize: none;
+  overflow: hidden;
+  caret-color: currentColor;
+}
+
+.ann-editor::selection {
+  background: rgb(255 216 61 / 0.6);
+}
+
+.ann-note svg {
+  display: block;
+  overflow: visible;
+}
+
+.ann-note.is-sel {
+  outline-offset: 3px;
+}
+
+.ann-selbox {
+  position: absolute;
+  z-index: 2;
+  border: 1.5px dashed #191d1c;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.ann-handle {
+  position: absolute;
+  z-index: 5;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  background: var(--mark);
+  border: 1.5px solid #191d1c;
+  border-radius: 2px;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.ann-popup {
+  position: absolute;
+  z-index: 20;
+  width: 232px;
+  padding: 8px 8px 7px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.45);
+  pointer-events: auto;
+  cursor: default;
+}
+
+.ann-popup-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 2px 6px;
+  font-weight: 600;
+}
+
+.ann-popup-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--ink-3);
+}
+
+.ann-popup-text {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 92px;
+  padding: 6px 8px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.ann-popup-hint {
+  margin: 5px 2px 0;
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+/* ---------- dock ---------- */
+
+/* a tool button that hides more tools: a small corner notch */
+.dock .dock-multi {
+  position: relative;
+}
+
+.dock .dock-multi::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  border-style: solid;
+  border-width: 0 0 5px 5px;
+  border-color: transparent transparent currentColor transparent;
+  opacity: 0.55;
+}
+
+/* the annotation tools between Select and the view tools; dimmed and inert while
+   another feature owns the page (the strip itself keeps a tooltip) */
+.dock-annot,
+.dock-annot-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.dock-annot.is-busy {
+  cursor: not-allowed;
+}
+
+.dock-annot.is-busy .dock-annot-tools {
+  opacity: 0.32;
+}
+
+/* ---------- properties bar ---------- */
+
+/* Its slot (bottom offset) is set in Dock.tsx: see BAR_BOTTOM / STACK_ABOVE there. */
+.annot-bar {
+  position: fixed;
+  z-index: 12;
+  box-sizing: border-box;
+  transition: opacity 0.12s ease;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  padding: 0 6px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.45);
+  white-space: nowrap;
+}
+
+/* what is being placed passes under the bar: it fades and lets the click through */
+.annot-bar.is-under {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* swatches: a ring of --ink-3 keeps every colour (black included) visible on light and dark panels */
+.annot-bar .swatch,
+.ann-fill-grid .swatch {
+  box-shadow: 0 0 0 1px var(--ink-3);
+}
+
+.annot-bar .swatch[aria-pressed='true'],
+.ann-fill-grid .swatch[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px var(--ink);
+}
+
+.ann-bar-kind {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 28px;
+  color: var(--ink-2);
+}
+
+.ann-bar-hint {
+  padding: 0 8px 0 2px;
+  color: var(--ink-2);
+}
+
+.ann-bar-hint:not(:last-child) {
+  border-right: 1px solid var(--line);
+  margin-right: 4px;
+}
+
+.ann-bar-swatches {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px 0 4px;
+}
+
+.ann-bar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.ann-bar-btn:hover,
+.ann-bar-btn[aria-expanded='true'] {
+  background: var(--panel-2);
+}
+
+.ann-bar-btn b {
+  font-weight: 600;
+  min-width: 3ch;
+  text-align: left;
+}
+
+.ann-bar-label {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.ann-bar-delete {
+  color: var(--danger);
+}
+
+.ann-fill-chip {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--ink-3);
+}
+
+.ann-fill-chip.none {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+/* "no fill": a diagonal stroke through the chip */
+.ann-fill-chip.none::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: calc(50% - 0.75px);
+  height: 1.5px;
+  background: var(--danger);
+  transform: rotate(-45deg);
+}
+
+.ann-pop-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.ann-pop {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 100%;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.45);
+  scrollbar-width: thin;
+}
+
+.ann-pop.below {
+  bottom: auto;
+  top: calc(100% + 8px);
+}
+
+.ann-pop.wide {
+  min-width: 140px;
+}
+
+.ann-opt {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ann-opt:hover {
+  background: var(--panel-2);
+}
+
+.ann-opt[aria-selected='true'] {
+  background: var(--mark);
+  color: #191d1c;
+  font-weight: 600;
+}
+
+.ann-fill-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 18px);
+  gap: 9px;
+  padding: 8px 8px 10px;
+}
+
+.ann-fill-grid .swatch {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- images, stamps and signatures ---------- */
+
+.ann-stamp img,
+.ann-ghost img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.ann-stamp svg,
+.ann-ghost svg {
+  display: block;
+  overflow: visible;
+}
+
+.annots.tool-stamp {
+  cursor: crosshair;
+}
+
+/* what waits to be placed, following the cursor */
+.ann-ghost {
+  position: absolute;
+  z-index: 6;
+  opacity: 0.6;
+  pointer-events: none;
+  outline: 1px dashed rgb(25 29 28 / 0.55);
+  outline-offset: 2px;
+  color-scheme: only light;
+}
+
+.ann-ghost.is-date {
+  display: flex;
+  align-items: center;
+  padding: 0 3px;
+  white-space: nowrap;
+  color: #191d1c;
+  opacity: 0.75;
+}
+
+/* the view tools sit at the bottom of the dock, apart from the annotation tools */
+.dock .dock-spring {
+  flex: 1 0 14px;
+}
+
+.dock .dock-end {
+  position: relative;
+}
+
+.dock .dock-end::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: -9px;
+  height: 1px;
+  background: var(--line);
+}

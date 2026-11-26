@@ -1,0 +1,10 @@
+.hf-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hf-tokens .btn {
+  height: 26px;
+  padding: 0 9px;
+}

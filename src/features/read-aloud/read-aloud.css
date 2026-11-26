@@ -1,0 +1,29 @@
+.reader-bar {
+  position: fixed;
+  left: 50%;
+  /* the annotation properties bar (40px tall, 42px above the window bottom) sits in the slot below */
+  bottom: 94px;
+  z-index: 12;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px -10px rgb(0 0 0 / 0.35);
+}
+
+.reader-icon {
+  color: var(--ink-3);
+}
+
+.reader-text {
+  min-width: 150px;
+  margin: 0 6px 0 2px;
+  color: var(--ink);
+}

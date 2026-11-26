@@ -1,0 +1,114 @@
+/* Redaction marks drawn over a page. */
+
+.rd-layer {
+  z-index: 4;
+}
+
+.rd-layer.is-drawing {
+  pointer-events: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.rd-mark {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1.5px solid #191d1c;
+  background: rgb(25 29 28 / 0.22);
+  /* fine diagonal hatching: "this will be blacked out", while the text stays readable */
+  background-image: repeating-linear-gradient(135deg, rgb(25 29 28 / 0.28) 0 1px, transparent 1px 6px);
+  border-radius: 1px;
+}
+
+.rd-mark.is-live {
+  pointer-events: auto;
+  cursor: move;
+}
+
+.rd-mark.is-sel {
+  outline: 2px solid var(--mark);
+  outline-offset: 1px;
+}
+
+.rd-mark.is-draft {
+  border-style: dashed;
+}
+
+.rd-handle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -5px 0 0 -5px;
+  border: 1.5px solid #191d1c;
+  border-radius: 2px;
+  background: var(--mark);
+  pointer-events: auto;
+}
+
+.rd-handle.h-nw { left: 0; top: 0; cursor: nwse-resize; }
+.rd-handle.h-n { left: 50%; top: 0; cursor: ns-resize; }
+.rd-handle.h-ne { left: 100%; top: 0; cursor: nesw-resize; }
+.rd-handle.h-e { left: 100%; top: 50%; cursor: ew-resize; }
+.rd-handle.h-se { left: 100%; top: 100%; cursor: nwse-resize; }
+.rd-handle.h-s { left: 50%; top: 100%; cursor: ns-resize; }
+.rd-handle.h-sw { left: 0; top: 100%; cursor: nesw-resize; }
+.rd-handle.h-w { left: 0; top: 50%; cursor: ew-resize; }
+
+/* find dialog */
+
+.rd-checks {
+  display: flex;
+  gap: 18px;
+}
+
+.rd-found {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--panel-2);
+}
+
+.rd-found-status {
+  font-weight: 500;
+}
+
+.rd-found-status.is-error {
+  color: var(--danger);
+}
+
+.rd-found-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rd-found-list li {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rd-found-page {
+  flex: none;
+  width: 34px;
+  color: var(--ink-3);
+}
+
+.rd-found-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rd-found-more {
+  color: var(--ink-3);
+  padding-left: 44px;
+}
+
+.rd-find {
+  display: grid;
+  gap: 10px;
+}

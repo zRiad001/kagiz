@@ -1,0 +1,55 @@
+/* Presentation: the page alone on black, the way a projector expects it. */
+.present {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: #000;
+  cursor: default;
+  user-select: none;
+}
+
+.present.is-idle {
+  cursor: none;
+}
+
+.present .page {
+  box-shadow: none;
+}
+
+.present .textLayer {
+  pointer-events: none;
+}
+
+.present.is-night .page {
+  background: #1b1d1d;
+}
+
+.present.is-night .page-paper canvas {
+  filter: invert(0.9) hue-rotate(180deg);
+}
+
+.present-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: rgb(25 29 28 / 0.86);
+  color: #e8ecea;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+
+.present-hint.is-shown {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .present-hint {
+    transition: none;
+  }
+}

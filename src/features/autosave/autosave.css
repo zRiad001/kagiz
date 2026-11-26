@@ -1,0 +1,56 @@
+/* The offer to bring back unsaved changes, on the start sheet (a light sheet whatever the theme). */
+
+.recover {
+  margin-top: 22px;
+  padding: 12px;
+  border: 1px solid #cbd2cf;
+  border-radius: 6px;
+  background: #f3f5f4;
+}
+
+.recover h2 {
+  margin: 0 0 8px;
+  color: #191d1c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.recover ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recover li {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  align-items: center;
+  gap: 8px;
+}
+
+.recover-text {
+  grid-column: 1 / -1;
+  display: grid;
+  min-width: 0;
+}
+
+.recover-name {
+  overflow: hidden;
+  color: #191d1c;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recover-when {
+  color: #48514e;
+  font-size: 11.5px;
+}
+
+.recover .btn {
+  height: 30px;
+  padding-inline: 10px;
+}

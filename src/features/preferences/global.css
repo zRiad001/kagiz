@@ -1,0 +1,6 @@
+/* Loaded at startup: this rule touches every dialog, not only Preferences. */
+
+/* the quiet "Restore defaults" button lines its text up with the dialog's content edge */
+.dialog-foot-start .btn-quiet {
+  margin-left: -11px;
+}

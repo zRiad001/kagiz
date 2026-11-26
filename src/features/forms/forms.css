@@ -1,0 +1,195 @@
+/* Form fields over the page. The page itself is always light, so field colours are
+   fixed page colours rather than theme tokens. */
+.kf-layer {
+  --kf-tint: rgb(255 216 61 / 0.2);
+  --kf-tint-solid: color-mix(in srgb, #ffd83d 20%, #fff);
+  --kf-required: rgb(179 38 30 / 0.6);
+  color-scheme: only light;
+  overflow: hidden;
+}
+
+.kf-w {
+  position: absolute;
+  transform-origin: 50% 50%;
+  box-sizing: border-box;
+}
+
+.kf-c {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  font-family: Helvetica, Arial, 'Noto Sans', sans-serif;
+  line-height: 1.1;
+  pointer-events: auto;
+  appearance: none;
+  caret-color: #191d1c;
+}
+
+.kf-layer.is-off .kf-c {
+  pointer-events: none;
+}
+
+textarea.kf-c,
+.kf-list {
+  resize: none;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.kf-w.is-pending :is(textarea.kf-c, .kf-list),
+:is(textarea.kf-c, .kf-list):focus {
+  scrollbar-width: thin;
+}
+
+/* highlight: a light tint over every editable field */
+.kf-layer.is-hl .kf-c {
+  background: var(--kf-tint);
+}
+
+/* typed value or focus: opaque, so the value painted in the page bitmap is hidden */
+.kf-w:not(.kf-check, .kf-radio).is-pending .kf-c,
+.kf-w:not(.kf-check, .kf-radio) .kf-c:focus {
+  background: #fff;
+  color: var(--kf-color, #191d1c);
+}
+
+.kf-layer.is-hl .kf-w:not(.kf-check, .kf-radio).is-pending .kf-c,
+.kf-layer.is-hl .kf-w:not(.kf-check, .kf-radio) .kf-c:focus {
+  background: var(--kf-tint-solid);
+}
+
+.kf-c:focus-visible,
+.kf-c:focus {
+  outline: 2px solid var(--mark-deep);
+  outline-offset: 0;
+}
+
+.kf-w.is-required {
+  outline: 1px solid var(--kf-required);
+  outline-offset: -1px;
+}
+
+.kf-select {
+  cursor: default;
+}
+
+/* a dropdown shows it is one: a chevron at its right end (the control keeps room for it) */
+.kf-chev {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  color: #191d1c;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.kf-layer.is-off .kf-chev {
+  opacity: 0.35;
+}
+
+.kf-list option {
+  padding-block: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.kf-w:not(.is-pending) .kf-list:not(:focus) option:checked {
+  background: transparent;
+  color: transparent;
+}
+
+
+/* check boxes and radio buttons */
+.kf-box {
+  cursor: pointer;
+}
+
+.kf-radio {
+  border-radius: 50%;
+}
+
+.kf-radio:focus {
+  border-radius: 50%;
+}
+
+.kf-mark {
+  position: absolute;
+  /* covers the inside of the box (and the stale mark painted there), keeps its border */
+  inset: 14%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  pointer-events: none;
+}
+
+.kf-radio + .kf-mark {
+  border-radius: 50%;
+}
+
+.kf-layer.is-hl .kf-mark {
+  background: var(--kf-tint-solid);
+}
+
+.kf-w:not(.is-pending) .kf-mark {
+  display: none;
+}
+
+.kf-mark i {
+  display: block;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.kf-sig {
+  background: var(--kf-tint);
+  outline: 1px dashed rgb(25 29 28 / 0.35);
+  outline-offset: -1px;
+  pointer-events: none;
+}
+
+/* ---------- prepare a form ---------- */
+
+.kf-prep {
+  pointer-events: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.kf-prep-field {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px dashed rgb(25 29 28 / 0.55);
+  background: var(--kf-tint, rgb(255 216 61 / 0.2));
+}
+
+/* the field's name, just above its box */
+.kf-prep-field span {
+  position: absolute;
+  left: -1px;
+  bottom: 100%;
+  padding: 0 3px;
+  font-size: 10px;
+  line-height: 13px;
+  color: #191d1c;
+  background: rgb(255 255 255 / 0.85);
+  white-space: nowrap;
+}
+
+.kf-prep-draw {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1.5px solid #191d1c;
+  background: rgb(255 216 61 / 0.3);
+}
+
+/* the Prepare a form bar is a docked .mode-bar (../redact/modebar.css); nothing extra here */

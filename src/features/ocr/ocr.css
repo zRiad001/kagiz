@@ -1,0 +1,64 @@
+/* Stop control placed just under the app's busy card (which sits in the middle at z-index 30). */
+.ocr-stop {
+  position: fixed;
+  left: 50%;
+  top: calc(50% + 34px);
+  transform: translateX(-50%);
+  z-index: 31;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ocr-note .dialog-text {
+  font-size: 12.5px;
+}
+
+/* Result of a recognition run: what was done, in one line. */
+.ocr-result-head {
+  margin: 0 0 6px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Text viewer: the text of each page, selectable. */
+.ocr-view-sum {
+  margin: 0 0 8px;
+  color: var(--ink-2);
+}
+.ocr-view {
+  max-height: min(52vh, 460px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  padding: 4px 12px 10px;
+}
+.ocr-view-page h3 {
+  margin: 10px 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.ocr-view-page pre {
+  margin: 0;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.ocr-view-empty {
+  margin: 0;
+  color: var(--ink-3);
+  font-style: italic;
+}

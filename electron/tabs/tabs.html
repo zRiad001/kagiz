@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:" />
+    <title>Kagiz tabs</title>
+    <link rel="stylesheet" href="tabs.css" />
+  </head>
+  <body>
+    <div class="strip">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Open documents"></div>
+      <button type="button" class="strip-btn new" id="new" title="New tab (Ctrl+T)" aria-label="New tab">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      </button>
+      <div class="fill" id="fill"></div>
+      <button type="button" class="strip-btn more" id="more" title="All tabs" aria-label="All tabs" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+    </div>
+    <!-- covers the document area while a sleeping tab reopens its file (see main.cjs) -->
+    <div class="curtain" id="curtain" hidden>
+      <div class="curtain-box" role="status" aria-live="polite">
+        <p class="curtain-name" id="curtain-name"></p>
+        <p class="curtain-note" id="curtain-note"></p>
+        <div class="curtain-actions" id="curtain-actions" hidden>
+          <button type="button" class="curtain-btn" id="curtain-retry">Try again</button>
+          <button type="button" class="curtain-btn" id="curtain-close">Close tab</button>
+        </div>
+      </div>
+    </div>
+    <script src="tabs.js"></script>
+  </body>
+</html>

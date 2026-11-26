@@ -1,0 +1,127 @@
+/* Viewer extras: hand tool, night mode, status bar navigation and layout switch. */
+
+/* ---------- hand tool ---------- */
+
+.mat.is-hand {
+  cursor: grab;
+}
+
+.mat.is-panning {
+  cursor: grabbing;
+}
+
+/* while panning nothing on the page may react to the pointer */
+.mat.is-hand .page,
+.mat.is-hand .page *,
+.mat.is-panning .page,
+.mat.is-panning .page * {
+  pointer-events: none !important;
+  user-select: none;
+}
+
+/* ---------- night mode: only the page picture is inverted, never the marks drawn over it ---------- */
+
+.viewer.is-night .page {
+  background: #1b1d1d;
+}
+
+.viewer.is-night .page-paper canvas {
+  filter: invert(0.9) hue-rotate(180deg);
+}
+
+/* ---------- status bar ---------- */
+
+.status-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.status-nav .status-page {
+  margin: 0 4px;
+}
+
+.status-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 0;
+}
+
+.status-layouts {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding-right: 6px;
+  margin-right: 6px;
+  border-right: 1px solid var(--line);
+}
+
+.status .zoom-val {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 58px;
+  padding: 0 4px;
+}
+
+.status .zoom-val svg {
+  color: var(--ink-3);
+}
+
+.status-size .status-mm {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Narrow windows (nothing collapses at 900px): first the size in millimetres goes, then
+   the first / last page buttons, then the fit buttons; page box, zoom and layouts stay. */
+@media (max-width: 760px) {
+  .status-size .status-mm {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .status-nav .nav-edge {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .status-zoom .zoom-fit {
+    display: none;
+  }
+}
+
+/* ---------- mode pill: says which page tool is on and how to leave it ---------- */
+
+.view-pill {
+  position: fixed;
+  z-index: 12;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px -10px rgb(0 0 0 / 0.35);
+}
+
+.view-pill b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.view-pill .btn {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 12px;
+}

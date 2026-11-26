@@ -1,0 +1,116 @@
+/* Print dialog and the print-only sheets. Colours are the app tokens. */
+
+.print-dialog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 18px;
+  align-items: start;
+}
+
+.print-controls {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.print-controls .segmented {
+  width: 100%;
+}
+
+.print-controls .segmented button {
+  flex: 1;
+}
+
+.print-count {
+  color: var(--ink-2);
+  font-size: 12.5px;
+}
+
+.print-note {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.print-preview {
+  position: sticky;
+  top: 0;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 14px 10px 10px;
+  background: var(--mat);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.print-preview .print-sheet {
+  background: var(--paper);
+  box-shadow: var(--shadow-sheet);
+}
+
+.print-preview-label {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+/* One sheet of paper. Cells are a grid so 2 or 4 pages per sheet share it evenly. */
+.print-sheet {
+  display: grid;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #fff;
+}
+
+.print-cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.print-cell img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  max-width: 100%;
+  max-height: 100%;
+  background: #fff;
+}
+
+/* the hidden container the real print is made from */
+#kagiz-print {
+  display: none;
+}
+
+@media print {
+  body > *:not(#kagiz-print) {
+    display: none !important;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  #kagiz-print {
+    display: block;
+  }
+
+  #kagiz-print .print-sheet {
+    break-after: page;
+    break-inside: avoid;
+  }
+
+  #kagiz-print .print-sheet:last-child {
+    break-after: auto;
+  }
+}

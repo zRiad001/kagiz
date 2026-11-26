@@ -1,0 +1,335 @@
+/* ---------- dialogs ---------- */
+
+.cs-explain {
+  margin-top: 0;
+  color: var(--ink-2);
+}
+
+.cs-error {
+  margin: -2px 0 8px;
+  color: var(--danger);
+  line-height: 1.4;
+}
+
+.cs-error-under {
+  margin: 0 0 6px 144px;
+}
+
+/* an error shown as the hint of a field */
+.cs-sign .field:has(.input[aria-invalid='true']) .field-hint {
+  color: var(--danger);
+}
+
+.cs-busy {
+  color: var(--ink-2);
+}
+
+.cs-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cs-file-name {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-file-name svg {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.cs-file-name.is-none {
+  color: var(--ink-3);
+}
+
+.cs-file .btn {
+  flex: none;
+}
+
+.cs-note,
+.cs-saveas {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--panel-2);
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.cs-note.is-bad {
+  color: var(--danger);
+}
+
+.cs-saveas b {
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- placement step ---------- */
+
+.app:has(> .cs-bar) {
+  grid-template-rows: 48px auto minmax(0, 1fr) 30px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cs-bar {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  min-width: 0;
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 5px 10px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.cs-bar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.cs-bar-title svg {
+  color: var(--ink-2);
+}
+
+.cs-bar-hint {
+  flex: 1;
+  min-width: 0;
+  padding: 0 10px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cs-place {
+  pointer-events: auto;
+  cursor: crosshair;
+  z-index: 5;
+}
+
+.cs-draft {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  overflow: hidden;
+  border: 1.5px solid var(--mark-deep);
+  border-radius: 3px;
+  background: rgb(255 216 61 / 0.18);
+  color: #191d1c;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---------- panel ---------- */
+
+.cs-panel {
+  padding: 0 10px 14px;
+}
+
+.cs-intro {
+  margin: 0 4px 8px;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.cs-panel .cs-note {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+}
+
+.cs-src {
+  margin: 10px 4px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cs-sig {
+  padding: 10px 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.cs-sig.tone-bad {
+  border-color: var(--danger);
+}
+
+.cs-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.cs-icon {
+  flex: none;
+  color: var(--ink-2);
+}
+
+.cs-sig.tone-bad .cs-icon,
+.cs-sig.tone-bad .cs-summary {
+  color: var(--danger);
+}
+
+.cs-name {
+  min-width: 0;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-summary {
+  margin: 3px 0 0 24px;
+  font-weight: 500;
+}
+
+.cs-meta {
+  margin: 3px 0 0 24px;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.cs-sig.is-empty .cs-name {
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.cs-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.cs-link:hover {
+  color: var(--ink);
+}
+
+.cs-lines {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cs-line {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  align-items: start;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.cs-line svg {
+  margin-top: 2px;
+  color: var(--ink-3);
+}
+
+.cs-line.tone-ok {
+  color: var(--ink);
+}
+
+.cs-line.tone-ok svg {
+  color: var(--ink);
+}
+
+.cs-line.tone-bad,
+.cs-line.tone-bad svg {
+  color: var(--danger);
+}
+
+.cs-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 2px 4px 2px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cs-more:hover {
+  color: var(--ink);
+}
+
+.cs-more svg {
+  transition: transform 120ms ease;
+}
+
+.cs-more[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+
+.cs-details {
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.cs-details div {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 6px;
+}
+
+.cs-details dt {
+  color: var(--ink-3);
+}
+
+.cs-details dd {
+  margin: 0;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}

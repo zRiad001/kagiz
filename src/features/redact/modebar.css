@@ -1,0 +1,243 @@
+/* A slim bar for a page tool that has its own mode (Redact, Measure). It sits in the
+   app grid directly under the top bar, across the whole work area, and pushes the
+   work area down instead of covering the page. Shared by redact/ and measure/. */
+
+.app:has(> .mode-bar) {
+  grid-template-rows: 48px auto minmax(0, 1fr) 30px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.mode-bar {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  min-width: 0;
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 42px;
+  padding: 5px 10px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  container: modebar / inline-size;
+}
+
+.mode-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 4px;
+  font-weight: 600;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.mode-title svg {
+  color: var(--ink-2);
+}
+
+.mode-bar .sep {
+  margin: 0 6px;
+}
+
+/* a tool inside the mode: pressed = active, drawn with the marker stroke */
+.mode-tool[aria-pressed='true'],
+.mode-tool[aria-pressed='true']:hover:not(:disabled) {
+  background: var(--mark);
+  border-color: transparent;
+  color: #191d1c;
+  border-radius: 3px 6px 4px 7px;
+}
+
+.mode-hint {
+  flex: 1;
+  min-width: 0;
+  padding: 0 10px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* The hint gives way first: hidden (never cut) when the bar is narrow or the
+   sentence does not fit. Its text is the tooltip of the mode title. It keeps
+   its place as the flexible gap so the buttons stay where they are. */
+.mode-hint[data-clipped] {
+  visibility: hidden;
+}
+
+@container modebar (max-width: 1150px) {
+  .mode-hint {
+    visibility: hidden;
+  }
+
+  .mode-bar .sep {
+    margin: 0 2px;
+  }
+}
+
+/* nothing in a bar wraps or shrinks: what does not fit goes into More */
+.mode-bar > * {
+  flex-shrink: 0;
+}
+
+.mode-bar > .mode-hint {
+  flex-shrink: 1;
+}
+
+.mode-label {
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.mode-bar .input.mode-num {
+  width: 64px;
+  text-align: right;
+}
+
+.mode-bar select.input {
+  width: auto;
+  min-width: 64px;
+}
+
+.mode-count[aria-expanded='true'] {
+  background: var(--panel-2);
+}
+
+.mode-count .count-n {
+  font-variant-numeric: tabular-nums;
+}
+
+/* the drop-down list under the count button */
+.mode-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.mode-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  width: 340px;
+  max-height: min(460px, calc(100vh - 160px));
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 14px 34px -10px rgb(0 0 0 / 0.38);
+}
+
+.mode-pop.is-left {
+  left: 0;
+  right: auto;
+}
+
+.mode-pop-body {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+}
+
+.mode-pop-title {
+  font-weight: 600;
+}
+
+.mode-pop-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.mode-pop-note {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.mode-pop-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 5px;
+  scrollbar-width: thin;
+}
+
+.mode-pop-head {
+  padding: 8px 9px 3px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.mode-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 2px 0 9px;
+  border-radius: 5px;
+}
+
+.mode-row:hover {
+  background: var(--panel-2);
+}
+
+.mode-row.is-sel {
+  background: rgb(255 216 61 / 0.45);
+}
+
+.mode-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  line-height: 30px;
+}
+
+.mode-row-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mode-row-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.mode-row-kind {
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.mode-pop-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 9px;
+  border-top: 1px solid var(--line);
+}
+
+.mode-pop-foot .grow {
+  flex: 1;
+}
+
+.mode-pop-empty {
+  margin: 0;
+  padding: 12px 10px;
+  color: var(--ink-3);
+  line-height: 1.45;
+}

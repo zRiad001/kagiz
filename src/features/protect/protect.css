@@ -1,0 +1,22 @@
+.pw-rules {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-3);
+}
+
+.pw-rules li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pw-rules li.is-met {
+  color: var(--ink);
+}
+
+.pw-rules svg {
+  flex: none;
+}

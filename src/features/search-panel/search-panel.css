@@ -1,0 +1,190 @@
+.sp {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sp-head {
+  flex: none;
+  padding: 0 10px 6px;
+}
+
+.sp-box {
+  position: relative;
+}
+
+.sp-box-icon {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+.sp-input {
+  padding-left: 30px;
+  padding-right: 28px;
+}
+
+.sp-clear {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink-3);
+}
+
+.sp-clear:hover {
+  background: var(--panel-2);
+  color: var(--ink);
+}
+
+.sp-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  padding: 2px 2px 0;
+}
+
+.sp-opts .check {
+  min-height: 26px;
+  padding-top: 4px;
+}
+
+.sp-error {
+  margin: 4px 2px 0;
+  color: var(--danger);
+  line-height: 1.4;
+  font-size: 12.5px;
+}
+
+.sp-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 30px;
+  margin-top: 6px;
+  padding-left: 2px;
+}
+
+.sp-count {
+  min-width: 0;
+  font-weight: 600;
+}
+
+.sp-status .btn {
+  height: 26px;
+  padding: 0 8px;
+}
+
+.sp-step {
+  flex: none;
+  display: inline-flex;
+}
+
+.sp-progress {
+  height: 3px;
+  margin: 2px 2px 0;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.sp-progress span {
+  display: block;
+  height: 100%;
+  background: var(--ink-2);
+  transition: width 120ms linear;
+}
+
+.sp-note {
+  margin: 6px 2px 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.sp-list {
+  padding: 0 6px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.sp-list:focus-visible {
+  outline-offset: -2px;
+}
+
+.sp-page {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 8px 3px;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sp-page-n {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.sp-row {
+  position: relative;
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: var(--ink);
+  line-height: 1.35;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sp-row:hover,
+.sp-row.is-active {
+  background: var(--panel-2);
+}
+
+/* the match being shown on the page, same marker as the bookmark of the page in view */
+.sp-row.is-active::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 5px;
+  bottom: 5px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--mark-deep);
+}
+
+.sp-snip {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--ink-2);
+}
+
+/* the match: bold and on the highlighter colour, so it does not rely on colour alone */
+.sp-snip mark {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: var(--mark);
+  color: #191d1c;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-progress span {
+    transition: none;
+  }
+}

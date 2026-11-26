@@ -1,0 +1,53 @@
+.sp-note {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.sp-note.is-error {
+  color: var(--danger);
+}
+
+.sp-preview {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+
+.sp-preview ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-preview li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sp-file {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.sp-pages,
+.sp-more {
+  flex: none;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.sp-count {
+  font-weight: 600;
+  font-size: 12.5px;
+}

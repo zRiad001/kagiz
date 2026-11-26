@@ -1,0 +1,14 @@
+.snap-layer {
+  z-index: 6;
+  pointer-events: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.snap-box {
+  position: absolute;
+  border: 1.5px dashed var(--ink);
+  background: rgb(255 216 61 / 0.18);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.7);
+  pointer-events: none;
+}

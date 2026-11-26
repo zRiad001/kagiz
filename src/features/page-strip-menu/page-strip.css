@@ -1,0 +1,71 @@
+/* Page strip additions: selection, drop marker and the annotation count badge.
+   "Page in view" keeps its marker stripe and yellow number; "selected" gets a tinted
+   row and the organiser's ring around the thumbnail, so the two never look alike. */
+
+.rail-item {
+  border-radius: 6px;
+  outline-offset: -2px;
+}
+
+.rail-item.is-selected {
+  background: var(--panel-2);
+}
+
+.rail-item.is-selected .thumb-paper,
+.rail-item.is-selected:hover .thumb-paper {
+  box-shadow: 0 0 0 2px var(--ink), 0 0 0 5px var(--mark), 0 2px 6px -2px rgb(25 29 28 / 0.25);
+}
+
+.strip-thumb {
+  position: relative;
+  display: block;
+  line-height: 0;
+}
+
+.strip-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--ink-2);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 17px;
+  text-align: center;
+  pointer-events: auto;
+}
+
+/* drop position while dragging pages */
+.rail-item.drop-before::after,
+.rail-item.drop-after::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.rail-item.drop-before::after {
+  top: -4px;
+}
+
+.rail-item.drop-after::after {
+  bottom: -4px;
+}
+
+.strip-ghost {
+  position: fixed;
+  top: -100px;
+  left: -100px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--panel);
+  font: 600 12px var(--font);
+}

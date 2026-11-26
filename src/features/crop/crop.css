@@ -1,0 +1,39 @@
+.cr-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  padding: 14px 8px 10px;
+  border-radius: 8px;
+  background: var(--mat);
+}
+
+.cr-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 220px;
+  line-height: 0;
+  box-shadow: var(--shadow-sheet);
+}
+
+.cr-sheet canvas {
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+/* the part that is kept; the dimmed area around it is what will be cut away */
+.cr-keep {
+  position: absolute;
+  border: 1.5px dashed var(--ink);
+  box-shadow: 0 0 0 999px rgb(25 29 28 / 0.42);
+  pointer-events: none;
+}
+
+.cr-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}

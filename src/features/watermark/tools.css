@@ -1,0 +1,159 @@
+/* Shared by the whole-document tools. Colours come from the tokens in styles.css. */
+
+.dt-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 238px;
+  gap: 18px;
+  align-items: start;
+}
+
+.dt-form {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dt-form .field {
+  grid-template-columns: 124px minmax(0, 1fr);
+}
+
+.dt-preview {
+  position: sticky;
+  top: 0;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  padding: 12px 4px 8px;
+  border-radius: 8px;
+  background: var(--mat);
+}
+
+.dt-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 214px;
+  line-height: 0;
+  transition: opacity 0.12s;
+}
+
+.dt-sheet.is-busy {
+  opacity: 0.55;
+}
+
+.dt-sheet canvas {
+  width: 100%;
+  height: auto;
+  background: #fff;
+  box-shadow: var(--shadow-sheet);
+}
+
+.dt-fail {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 12px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.dt-cap {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.dt-val {
+  flex: none;
+  min-width: 46px;
+  color: var(--ink-2);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dt-mini {
+  display: grid;
+  gap: 3px;
+}
+
+.dt-mini > span:first-child {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.dt-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: flex-end;
+}
+
+.dt-mini .number .input {
+  width: 72px;
+}
+
+.dt-color {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: 0 0 0 1px rgb(25 29 28 / 0.25);
+  cursor: pointer;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.dt-color::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.dt-color::-webkit-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+
+.dt-note {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.dt-file {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dt-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+.dt-facts {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.dt-facts dt {
+  color: var(--ink-3);
+}
+
+.dt-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
