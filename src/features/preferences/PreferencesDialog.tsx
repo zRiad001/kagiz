@@ -11,8 +11,8 @@ const APPEARANCES: { value: Appearance; label: string }[] = [
 ];
 
 const GRAPHICS: { value: Graphics; label: string }[] = [
-  { value: 'saver', label: 'Memory saver' },
   { value: 'smooth', label: 'Smooth scrolling' },
+  { value: 'saver', label: 'Memory saver' },
 ];
 
 const ZOOMS: { value: ZoomStart; label: string }[] = [
@@ -118,8 +118,8 @@ export function PreferencesDialog({ close }: { close: () => void }) {
                 <Segmented label="Graphics" value={p.graphics} onChange={(v) => void p.setGraphics(v)} options={GRAPHICS} />
               </span>
               <span className="field-hint">
-                Memory saver uses about a third less memory. Smooth scrolling draws with the graphics card: use it if long, picture-heavy
-                documents scroll slowly.
+                Smooth scrolling draws with the graphics card. Memory saver uses about a third less memory, but scrolling is noticeably less
+                fluid, most of all on high-refresh screens.
                 {p.graphics !== p.graphicsRunning && <b className="pref-restart"> Close and reopen Kagiz to apply this.</b>}
               </span>
             </div>

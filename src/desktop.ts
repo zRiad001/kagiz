@@ -3,7 +3,7 @@
 // also covers the browser.
 import type { FileKind, PickedFile } from './platform';
 
-/** 'saver' draws with the processor (least memory); 'smooth' uses the graphics card */
+/** 'smooth' uses the graphics card (the default); 'saver' draws with the processor: least memory, less fluid scrolling */
 export type Graphics = 'saver' | 'smooth';
 
 export interface DiskDoc {

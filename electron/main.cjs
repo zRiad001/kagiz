@@ -103,20 +103,21 @@ function writePref(key, value) {
 const writeAppearance = (value) => writePref('appearance', value);
 nativeTheme.themeSource = readAppearance();
 
-/* ---------- graphics: memory saver (default) or smooth scrolling ---------- */
-// Measured with one document open and idle: drawing through the graphics card costs about
-// 160 MB more (444 MB against 281 MB), and after scrolling a long picture-heavy document
-// about 700 MB more, most of it texture caches in the GPU process. "Memory saver" draws
-// with the processor instead and keeps that work inside the main process (one process
-// fewer). Its price: fast, continuous scrolling of heavy pages uses several times the
-// CPU. The choice is made in Preferences and can only be applied when the app starts.
+/* ---------- graphics: smooth scrolling (default) or memory saver ---------- */
+// "Memory saver" draws with the processor instead of the graphics card and keeps that work
+// inside the main process (one process fewer). Measured with one document open: about
+// 180 MB less (280 MB against 458 MB). Its price is why it is not the default: on a
+// 2560x1600 240 Hz screen scrolling drops from a steady 236 frames a second to 83-111 with
+// uneven pacing, the view trails the wheel, and CPU use while scrolling triples. 0.9.6
+// shipped it as the default and it felt laggy at once. The choice is made in Preferences
+// and can only be applied when the app starts.
 const GRAPHICS = ['saver', 'smooth'];
 function readGraphics() {
   try {
     const v = JSON.parse(fsSync.readFileSync(prefsFile(), 'utf8')).graphics;
-    return GRAPHICS.includes(v) ? v : 'saver';
+    return GRAPHICS.includes(v) ? v : 'smooth';
   } catch {
-    return 'saver';
+    return 'smooth';
   }
 }
 // what this run uses (test runs may force one with KAGIZ_SHELL_OPTS {"graphics":"smooth"})

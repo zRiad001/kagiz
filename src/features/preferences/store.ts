@@ -98,8 +98,8 @@ interface PrefsState extends Prefs {
 export const usePrefs = create<PrefsState>((set) => ({
   ...readStored(),
   appearance: 'system',
-  graphics: 'saver',
-  graphicsRunning: 'saver',
+  graphics: 'smooth',
+  graphicsRunning: 'smooth',
   setGraphics: async (graphics) => {
     set({ graphics });
     await setGraphics(graphics);
@@ -120,8 +120,8 @@ export const usePrefs = create<PrefsState>((set) => ({
     writeStored(next);
     set({ ...next, appearance: 'system' });
     await setAppearance('system');
-    set({ graphics: 'saver' });
-    await setGraphics('saver');
+    set({ graphics: 'smooth' });
+    await setGraphics('smooth');
   },
 }));
 
