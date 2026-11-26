@@ -70,3 +70,7 @@ test harness (`scripts/ui-test.mjs`) drives the real app.
 recognition, [Electron](https://www.electronjs.org/) (MIT) for the desktop shell,
 [Noto Sans](https://fonts.google.com/noto) and
 [IBM Plex Sans](https://github.com/IBM/plex) (SIL Open Font License) for type.
+
+## License
+
+[MIT](LICENSE). The libraries and fonts listed above keep their own licenses.

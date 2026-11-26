@@ -41,6 +41,7 @@
     "zustand": "^5.1.0"
   },
   "description": "Kagiz PDF editor",
+  "license": "MIT",
   "author": "Kagiz",
   "main": "electron/main.cjs",
   "build": {
